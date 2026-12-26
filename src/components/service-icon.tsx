@@ -6,6 +6,7 @@ import {
   MessageCircle,
   PhoneCall,
   Plug,
+  Puzzle,
   Send,
   Server,
   Workflow,
@@ -24,6 +25,7 @@ const icons: Record<string, LucideIcon> = {
   brain: Brain,
   server: Server,
   plug: Plug,
+  custom: Puzzle,
 }
 
 export function ServiceIcon({

@@ -1,4 +1,4 @@
-import { Bot, CalendarCheck, Check, Database, FileText, Lock, MessageCircle, PhoneCall, Quote, Webhook } from 'lucide-react'
+import { Bot, CalendarCheck, Check, Database, FileText, Lock, MessageCircle, PhoneCall, Puzzle, Quote, Webhook, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ServiceIcon } from '@/components/service-icon'
@@ -118,12 +118,31 @@ function ServerScene() {
   )
 }
 
+/** Your tools with one gap, and the custom piece dropping into it. */
+function CustomScene() {
+  return (
+    <>
+      <div className="iso relative size-40 shrink-0 [translate:0_14px]">
+        <Tile Icon={PhoneCall} className="left-0 top-0" />
+        <Tile Icon={Database} className="right-0 top-0" />
+        <Tile Icon={FileText} className="bottom-0 left-0" />
+        <span className="absolute bottom-0 right-0 size-16 rounded-xl border-2 border-dashed border-primary/60 bg-primary/10" />
+        <div className="absolute bottom-0 right-0 size-16 [transform-style:preserve-3d] [transform:translateZ(46px)]">
+          <Tile Icon={Puzzle} live className="float inset-0" />
+        </div>
+      </div>
+      <Chip Icon={Zap} className="right-3 top-8 [animation-delay:-2s] sm:right-5">Built for you</Chip>
+    </>
+  )
+}
+
 const scenes: Record<string, () => ReactNode> = {
   'phone-call': VoiceScene,
   workflow: WorkflowScene,
   send: LeadScene,
   database: KnowledgeScene,
   server: ServerScene,
+  custom: CustomScene,
 }
 
 /** Decorative 3D scene for a service, chosen by its Sheet `icon_slug`. */

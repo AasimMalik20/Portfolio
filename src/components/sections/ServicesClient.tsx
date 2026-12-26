@@ -113,7 +113,9 @@ export function ServicesClient({ services, title, subtitle }: ServicesClientProp
               }}
             >
               <div className="-ml-4 flex">
-                {services.map((service, index) => (
+                {services.map((service, index) => {
+                  const featured = service.icon_slug?.trim().toLowerCase() === 'custom'
+                  return (
                     <motion.article
                       key={`${service.order}-${service.name}`}
                       role="group"
@@ -127,7 +129,7 @@ export function ServicesClient({ services, title, subtitle }: ServicesClientProp
                       style={{ transformPerspective: 1400, transformOrigin: 'bottom' }}
                       className="group basis-full shrink-0 grow-0 select-none pl-4 md:basis-1/2 lg:basis-1/3"
                     >
-                      <Tilt className="relative flex h-full flex-col rounded-3xl border border-border bg-card text-card-foreground hover:border-primary/40">
+                      <Tilt className={`relative flex h-full flex-col rounded-3xl border bg-card text-card-foreground ${featured ? 'border-primary/60' : 'border-border hover:border-primary/40'}`}>
                         <ServiceScene slug={service.icon_slug} />
                         <div aria-hidden="true" className="glare pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity group-hover:opacity-100" />
                         <div className="relative flex flex-1 flex-col p-8">
@@ -136,14 +138,14 @@ export function ServicesClient({ services, title, subtitle }: ServicesClientProp
                             <ServiceIcon slug={service.icon_slug} className="size-5" />
                           </div>
                           <h3 className="mt-5 text-balance text-xl font-semibold leading-snug tracking-tight text-foreground">{service.name}</h3>
-                          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{service.description}</p>
+                          <p className="mb-6 mt-3 text-base leading-relaxed text-muted-foreground">{service.description}</p>
                           {service.cta_text && service.cta_url && (
                             <a
                               href={service.cta_url}
                               target={isExternalLink(service.cta_url) ? '_blank' : undefined}
                               rel={isExternalLink(service.cta_url) ? 'noopener noreferrer' : undefined}
                               onClick={preventClickAfterDrag}
-                              className="group/cta mt-auto inline-flex cursor-pointer items-center gap-2 pt-6 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                              className={`group/cta mt-auto inline-flex cursor-pointer items-center gap-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${featured ? 'key key-primary w-fit px-5 py-3' : 'text-foreground underline-offset-4 hover:underline'}`}
                             >
                               {service.cta_text}
                               <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover/cta:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" />
@@ -152,7 +154,8 @@ export function ServicesClient({ services, title, subtitle }: ServicesClientProp
                         </div>
                       </Tilt>
                     </motion.article>
-                ))}
+                  )
+                })}
               </div>
             </div>
           </div>

@@ -70,6 +70,15 @@ describe('ServicesSection', () => {
     expect(markup).toContain('aria-hidden="true"')
   })
 
+  it('gives the custom card its own icon and a solid booking button', async () => {
+    const markup = renderToStaticMarkup(
+      await ServicesSection({ services: [{ ...service, icon_slug: 'custom' }, service], settings: {} }),
+    )
+
+    expect(markup).toContain('lucide-puzzle')
+    expect(markup.match(/key-primary/g)).toHaveLength(1)
+  })
+
   it('uses the Wrench icon for an unknown service slug', async () => {
     const markup = renderToStaticMarkup(
       await ServicesSection({
