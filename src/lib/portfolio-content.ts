@@ -136,6 +136,36 @@ export function getRequiredHttpLinkIssues(
   return issues
 }
 
+export function getProjectCapacityStatus(
+  currentProjects?: string,
+  maxProjectCapacity?: string,
+): { text: string; acceptingProjects: boolean } | null {
+  const currentText = currentProjects?.trim() ?? ''
+  const maxText = maxProjectCapacity?.trim() ?? ''
+
+  if (!currentText && !maxText) {
+    return { text: 'Now booking workflow audits', acceptingProjects: true }
+  }
+  if (!/^\d+$/.test(currentText) || !/^\d+$/.test(maxText)) return null
+
+  const current = Number(currentText)
+  const maximum = Number(maxText)
+  if (
+    !Number.isSafeInteger(current) ||
+    !Number.isSafeInteger(maximum) ||
+    maximum <= 0 ||
+    current > maximum
+  ) {
+    return null
+  }
+
+  if (current === maximum) {
+    return { text: `At capacity (${current}/${maximum} spots booked)`, acceptingProjects: false }
+  }
+
+  return { text: `${current}/${maximum} project spots booked`, acceptingProjects: true }
+}
+
 export function isValidContactLink(key: string, raw: string | undefined | null): boolean {
   const value = raw?.trim()
   if (!value) return false
@@ -154,4 +184,16 @@ export function selectCaseStudies(rows: readonly CaseStudy[]): CaseStudy[] {
   return rows
     .filter(isMeaningfulCaseStudy)
     .sort((a, b) => a.order - b.order)
+}
+
+/** Skills is the fuller tab; Stack only adds tools that Skills does not already name. */
+export function mergeTools<
+  S extends { name: string; category: string },
+  T extends { name: string; category: string },
+>(skills: readonly S[], stack: readonly T[]): (S | T)[] {
+  const key = (name: string) => name.replace(/\(.*?\)/g, '').trim().toLowerCase()
+  const usable = (tool: S | T) => Boolean(tool.name.trim() && tool.category.trim())
+  const names = skills.filter(usable).map(tool => key(tool.name))
+  const covered = (name: string) => names.some(known => known === name || known.startsWith(`${name} `))
+  return [...skills.filter(usable), ...stack.filter(tool => usable(tool) && !covered(key(tool.name)))]
 }

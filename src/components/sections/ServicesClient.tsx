@@ -1,0 +1,171 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import type { Service } from '@/lib/sheets'
+import { isExternalLink } from '@/lib/portfolio-content'
+import { ServiceIcon } from '@/components/service-icon'
+import { ServiceScene } from '@/components/ServiceScene'
+import { Tilt } from '@/components/Tilt'
+
+interface ServicesClientProps {
+  services: Service[]
+  title: string
+  subtitle: string
+}
+
+const arrowClasses = 'flex size-11 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40'
+
+export function ServicesClient({ services, title, subtitle }: ServicesClientProps) {
+  const reducedMotion = useReducedMotion()
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', loop: false, dragFree: false })
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [snapCount, setSnapCount] = useState(services.length)
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(services.length > 1)
+  const pointerStart = useRef<{ x: number; y: number } | null>(null)
+  const didDrag = useRef(false)
+
+  const updateControls = useCallback(() => {
+    if (!emblaApi) return
+    setSelectedIndex(emblaApi.selectedScrollSnap())
+    setSnapCount(emblaApi.scrollSnapList().length)
+    setCanScrollPrev(emblaApi.canScrollPrev())
+    setCanScrollNext(emblaApi.canScrollNext())
+  }, [emblaApi])
+
+  useEffect(() => {
+    if (!emblaApi) return
+    updateControls()
+    emblaApi.on('select', updateControls)
+    emblaApi.on('reInit', updateControls)
+    return () => {
+      emblaApi.off('select', updateControls)
+      emblaApi.off('reInit', updateControls)
+    }
+  }, [emblaApi, updateControls])
+
+  if (services.length === 0) return null
+
+  const preventClickAfterDrag = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!didDrag.current) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
+  return (
+    <section id="services" className="py-20">
+      <div className="shell">
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <header className="space-y-2">
+            <h2 className="section-heading">{title}</h2>
+            <p className="text-lg text-muted-foreground">{subtitle}</p>
+          </header>
+          <div className="hidden shrink-0 gap-2 md:flex">
+            <button type="button" aria-label="Previous service" disabled={!canScrollPrev} onClick={() => emblaApi?.scrollPrev()} className={`embla__prev ${arrowClasses}`}>
+              <ChevronLeft aria-hidden="true" className="size-5" />
+            </button>
+            <button type="button" aria-label="Next service" disabled={!canScrollNext} onClick={() => emblaApi?.scrollNext()} className={`embla__next ${arrowClasses}`}>
+              <ChevronRight aria-hidden="true" className="size-5" />
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Services"
+            className="relative"
+            onKeyDown={event => {
+              if (event.key === 'ArrowLeft') {
+                event.preventDefault()
+                emblaApi?.scrollPrev()
+              }
+              if (event.key === 'ArrowRight') {
+                event.preventDefault()
+                emblaApi?.scrollNext()
+              }
+            }}
+          >
+            <div
+              ref={emblaRef}
+              className="-my-6 cursor-grab py-6 [overflow-clip-margin:12px] [overflow:clip] active:cursor-grabbing"
+              onPointerDown={event => {
+                pointerStart.current = { x: event.clientX, y: event.clientY }
+                didDrag.current = false
+              }}
+              onPointerMove={event => {
+                if (!pointerStart.current) return
+                if (Math.hypot(event.clientX - pointerStart.current.x, event.clientY - pointerStart.current.y) > 5) {
+                  didDrag.current = true
+                }
+              }}
+              onPointerUp={() => {
+                pointerStart.current = null
+                window.setTimeout(() => { didDrag.current = false }, 0)
+              }}
+              onPointerCancel={() => {
+                pointerStart.current = null
+                didDrag.current = false
+              }}
+            >
+              <div className="-ml-4 flex">
+                {services.map((service, index) => (
+                    <motion.article
+                      key={`${service.order}-${service.name}`}
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-label={`${index + 1} of ${services.length}`}
+                      initial={reducedMotion ? false : { opacity: 0, rotateX: -75, y: 40 }}
+                      whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+                      viewport={{ once: true }}
+                      // Cards stand up like a pop-up book
+                      transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 70, damping: 13, delay: (index % 3) * 0.14 }}
+                      style={{ transformPerspective: 1400, transformOrigin: 'bottom' }}
+                      className="group basis-full shrink-0 grow-0 select-none pl-4 md:basis-1/2 lg:basis-1/3"
+                    >
+                      <Tilt className="relative flex h-full flex-col rounded-3xl border border-border bg-card text-card-foreground hover:border-primary/40">
+                        <ServiceScene slug={service.icon_slug} />
+                        <div aria-hidden="true" className="glare pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity group-hover:opacity-100" />
+                        <div className="relative flex flex-1 flex-col p-8">
+                          <div className="flex items-center justify-between text-muted-foreground">
+                            <span className="font-mono text-sm">( {String(index + 1).padStart(3, '0')} )</span>
+                            <ServiceIcon slug={service.icon_slug} className="size-5" />
+                          </div>
+                          <h3 className="mt-5 text-balance text-xl font-semibold leading-snug tracking-tight text-foreground">{service.name}</h3>
+                          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{service.description}</p>
+                          {service.cta_text && service.cta_url && (
+                            <a
+                              href={service.cta_url}
+                              target={isExternalLink(service.cta_url) ? '_blank' : undefined}
+                              rel={isExternalLink(service.cta_url) ? 'noopener noreferrer' : undefined}
+                              onClick={preventClickAfterDrag}
+                              className="group/cta mt-auto inline-flex cursor-pointer items-center gap-2 pt-6 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                            >
+                              {service.cta_text}
+                              <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover/cta:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" />
+                            </a>
+                          )}
+                        </div>
+                      </Tilt>
+                    </motion.article>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 flex justify-center">
+            {Array.from({ length: snapCount }, (_, index) => (
+              <button key={index} type="button" aria-label={`Go to service ${index + 1}`} aria-current={selectedIndex === index ? 'true' : undefined} onClick={() => emblaApi?.scrollTo(index)} className="embla__dot group/dot flex size-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <span className="size-2 rounded-full bg-foreground/20 transition-colors group-aria-[current=true]/dot:bg-primary" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

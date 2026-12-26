@@ -4,27 +4,43 @@
 
 @layer base {
   :root {
-    /* Minimalist Light Theme (Black & White) */
-    --background: 0 0% 100%;        /* White */
-    --foreground: 0 0% 0%;          /* Black */
-    --card: 0 0% 100%;              /* White */
-    --card-foreground: 0 0% 0%;     /* Black */
-    --popover: 0 0% 100%;           /* White */
-    --popover-foreground: 0 0% 0%; /* Black */
-    --primary: 0 0% 0%;            /* Black */
-    --primary-foreground: 0 0% 100%;  /* White */
-    --secondary: 0 0% 96.1%;       /* Very Light Gray */
-    --secondary-foreground: 0 0% 9%; /* Dark Gray (slightly lighter than black) */
-    --muted: 0 0% 90%;           /* Light Gray */
-    --muted-foreground: 0 0% 40%;    /* Medium Gray */
-    --accent: 0 0% 94%;            /* Lighter Gray (for subtle highlights/hovers) */
-    --accent-foreground: 0 0% 9%;  /* Dark Gray for text on accent */
+    --nav-surface: hsl(var(--card) / 0.94);
+    --nav-surface-scrolled: hsl(var(--card) / 0.98);
+    --nav-text: hsl(var(--foreground));
+    --nav-border: hsl(var(--foreground) / 0.13);
+    --nav-accent: hsl(var(--primary));
+    --nav-dark: hsl(var(--foreground));
+    --nav-dark-text: hsl(var(--background));
+    /* Control Panel: grey hardware with one signal orange */
+    --background: 210 6% 91%;
+    --foreground: 220 8% 11%;
+    --card: 210 8% 96%;
+    --card-foreground: 220 8% 11%;
+    --popover: 210 8% 96%;
+    --popover-foreground: 220 8% 11%;
+    --primary: 14 90% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 6% 86%;
+    --secondary-foreground: 220 8% 11%;
+    --muted: 210 6% 86%;
+    --muted-foreground: 215 6% 33%;
+    --accent: 210 6% 86%;
+    --accent-foreground: 220 8% 11%;
     --destructive: 0 84.2% 60.2%;  /* Red (Keep for destructive actions) */
     --destructive-foreground: 0 0% 100%; /* White */
-    --border: 0 0% 89.8%;       /* Light Gray Border */
-    --input: 0 0% 89.8%;        /* Light Gray Input */
-    --ring: 0 0% 63.9%;         /* Gray for focus rings */
+    --border: 210 6% 78%;
+    --input: 210 6% 78%;
+    --ring: 14 90% 38%;
     --radius: 0.5rem;
+    /* 3D: side faces and shadows. DialKit (dev only) tunes the last three. */
+    --raised: 0 0% 99%;
+    --edge: 210 6% 69%;
+    --primary-edge: 14 90% 24%;
+    --shadow: 215 15% 20%;
+    --tilt-max: 7deg;
+    --key-depth: 7px;
+    --pulse-speed: 2.4s;
+    --motion: 1; /* Multiplies every entrance animation's length */
     /* Chart Colors - Grayscale */
     --chart-1: 0 0% 80%;      /* Light Gray chart colors */
     --chart-2: 0 0% 70%;
@@ -34,26 +50,35 @@
   }
 
   .dark {
-    /* Minimalist Dark Theme (White & Black) */
-    --background: 0 0% 0%;         /* Black */
-    --foreground: 0 0% 100%;       /* White */
-    --card: 0 0% 10%;            /* Dark Gray */
-    --card-foreground: 0 0% 100%;    /* White */
-    --popover: 0 0% 5%;            /* Very Dark Gray */
-    --popover-foreground: 0 0% 100%; /* White */
-    --primary: 0 0% 100%;          /* White */
-    --primary-foreground: 0 0% 0%;   /* Black */
-    --secondary: 0 0% 14.9%;      /* Dark Gray (slightly lighter than background) */
-    --secondary-foreground: 0 0% 98%; /* Very Light Gray */
-    --muted: 0 0% 20%;           /* Medium Dark Gray */
-    --muted-foreground: 0 0% 60%;    /* Light Gray */
-    --accent: 0 0% 18%;            /* Dark Gray (for subtle highlights/hovers) */
-    --accent-foreground: 0 0% 98%; /* Very Light Gray for text on accent */
+    --nav-surface: hsl(var(--card) / 0.94);
+    --nav-surface-scrolled: hsl(var(--card) / 0.98);
+    --nav-text: hsl(var(--foreground));
+    --nav-border: hsl(var(--foreground) / 0.13);
+    --nav-dark: hsl(var(--foreground));
+    --nav-dark-text: hsl(var(--background));
+    --background: 220 6% 8%;
+    --foreground: 210 10% 93%;
+    --card: 220 6% 11%;
+    --card-foreground: 210 10% 93%;
+    --popover: 220 6% 11%;
+    --popover-foreground: 210 10% 93%;
+    --primary: 20 96% 58%;
+    --primary-foreground: 20 60% 7%;
+    --secondary: 220 5% 16%;
+    --secondary-foreground: 210 10% 93%;
+    --muted: 220 5% 16%;
+    --muted-foreground: 215 7% 66%;
+    --accent: 220 5% 16%;
+    --accent-foreground: 210 10% 93%;
     --destructive: 0 72.2% 50.6%; /* Adjusted Red for Dark Mode */
     --destructive-foreground: 0 0% 100%; /* White */
-    --border: 0 0% 20%;          /* Medium Dark Gray Border */
-    --input: 0 0% 20%;           /* Medium Dark Gray Input */
-    --ring: 0 0% 83.1%;          /* Light Gray for focus rings */
+    --border: 220 5% 21%;
+    --input: 220 5% 21%;
+    --ring: 20 96% 58%;
+    --raised: 220 5% 21%;
+    --edge: 220 6% 9%;
+    --primary-edge: 16 80% 32%;
+    --shadow: 0 0% 0%;
     /* Chart Colors - Grayscale (Inverted) */
     --chart-1: 0 0% 30%;      /* Dark Gray chart colors */
     --chart-2: 0 0% 40%;
@@ -69,11 +94,241 @@
   }
   html { /* Target html for smooth scrolling */
     scroll-behavior: smooth;
+    scroll-padding-top: 3rem;
   }
   body {
     @apply bg-background text-foreground;
   }
-  section {
-     @apply scroll-mt-20; /* Add margin top for scrolled sections to account for sticky header */
+  h1, h2 {
+    font-stretch: 115%;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-4 md:px-6;
+  }
+  .section-heading {
+    @apply text-3xl font-bold tracking-tight sm:text-4xl;
+  }
+  /* Dotted grid of a workflow editor */
+  .workflow-canvas {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.11) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .hero-glow {
+    background: radial-gradient(closest-side, hsl(var(--primary) / 0.22), transparent);
+  }
+  .workflow-pulse {
+    stroke-dasharray: 18 82;
+    animation: workflow-pulse var(--pulse-speed) linear infinite;
+  }
+
+  /* ── Shared 3D language: everything is a physical, raised object ── */
+  .tilt {
+    transform: perspective(1100px) rotateX(calc(var(--ty, 0) * var(--tilt-max) * -1)) rotateY(calc(var(--tx, 0) * var(--tilt-max)));
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.35s;
+  }
+  .tilt:hover {
+    box-shadow: 0 30px 50px -30px hsl(var(--shadow) / 0.45);
+  }
+  .glare {
+    background: radial-gradient(320px circle at var(--px, 50%) var(--py, 0%), hsl(var(--primary) / 0.13), transparent 70%);
+  }
+  /* Isometric floor. (1,1) on this plane points straight down on screen, so stacked shadows read as thickness. */
+  .iso {
+    transform: rotateX(55deg) rotateZ(45deg);
+    transform-style: preserve-3d;
+  }
+  .slab {
+    background: hsl(var(--raised));
+    border: 1px solid hsl(var(--foreground) / 0.16);
+    box-shadow: 1px 1px 0 hsl(var(--edge)), 2px 2px 0 hsl(var(--edge)), 3px 3px 0 hsl(var(--edge)), 4px 4px 0 hsl(var(--edge)), 5px 5px 0 hsl(var(--edge)), 6px 6px 0 hsl(var(--edge)), 7px 7px 0 hsl(var(--edge)), 8px 8px 0 hsl(var(--edge)), 26px 26px 24px hsl(var(--shadow) / 0.22);
+  }
+  .slab-live {
+    --edge: var(--primary-edge);
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  /* Keyboard key */
+  .key {
+    background: hsl(var(--raised));
+    border: 1px solid hsl(var(--foreground) / 0.14);
+    border-radius: 0.75rem;
+    box-shadow: 0 var(--key-depth) 0 hsl(var(--edge)), 0 calc(var(--key-depth) + 6px) 12px -4px hsl(var(--shadow) / 0.28);
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.2s, color 0.2s, opacity 0.2s;
+  }
+  .key:hover,
+  .key[aria-pressed='true'] {
+    transform: translateY(calc(var(--key-depth) * 0.45));
+    box-shadow: 0 calc(var(--key-depth) * 0.55) 0 hsl(var(--edge)), 0 calc(var(--key-depth) + 2px) 8px -4px hsl(var(--shadow) / 0.28);
+  }
+  .key:active {
+    transform: translateY(var(--key-depth));
+    box-shadow: 0 0 0 hsl(var(--edge)), 0 2px 4px -2px hsl(var(--shadow) / 0.28);
+  }
+  .key-primary,
+  .key[aria-pressed='true'] {
+    --edge: var(--primary-edge);
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* What I build: small working scenes */
+  .bar {
+    transform-origin: center;
+    animation: bar 1.1s ease-in-out infinite alternate;
+  }
+  .float {
+    animation: float 4s ease-in-out infinite;
+  }
+  .led {
+    animation: led 1.8s steps(2, jump-none) infinite;
+  }
+  .scan {
+    animation: scan 3.6s ease-in-out infinite;
+  }
+  .deal {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Selected work: the diagram leans back, then stands up to meet you */
+  .lean {
+    transform: rotateX(24deg);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .group:hover .lean,
+  .group:focus-visible .lean {
+    transform: translateZ(36px);
+  }
+
+  /* About: certificates in a wallet */
+  .wallet {
+    transform: rotateX(-14deg);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: top;
+  }
+  .wallet:hover,
+  .wallet:focus-visible {
+    transform: translateY(-14px) rotateX(-4deg);
+  }
+
+  /* Contact: a floor running to the horizon */
+  .floor {
+    background-image: linear-gradient(hsl(var(--primary) / 0.45) 2px, transparent 3px), linear-gradient(90deg, hsl(var(--primary) / 0.45) 2px, transparent 3px);
+    background-size: 80px 80px;
+    transform: perspective(520px) rotateX(62deg);
+    transform-origin: bottom;
+    animation: floor 5s linear infinite;
+  }
+}
+
+/* ── Entrances: one idea per section. Skipped without JavaScript or with reduced motion. ── */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Hero: light sweeps the headline, the portrait rises, the logos burst out from behind it */
+  .hero-sweep {
+    padding-bottom: 0.12em;
+    color: transparent;
+    background: linear-gradient(100deg, hsl(var(--foreground)) 40%, hsl(var(--primary)) 48%, hsl(var(--primary) / 0.2) 54%, transparent 60%) 0 0 / 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: hero-sweep calc(1.5s * var(--motion)) cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+  .hero-rise { animation: hero-rise calc(1s * var(--motion)) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .hero-burst { animation: hero-burst calc(1.3s * var(--motion)) cubic-bezier(0.2, 1.2, 0.3, 1) calc(0.45s * var(--motion)) backwards; }
+
+  /* Work: wires draw, nodes pop in along the flow, then data starts moving */
+  .wf-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform calc(0.5s * var(--motion)) cubic-bezier(0.34, 1.7, 0.6, 1), opacity calc(0.25s * var(--motion));
+    transition-delay: calc(var(--step) * 0.22s * var(--motion));
+  }
+  .wf-wire {
+    stroke-dasharray: 100;
+    transition: stroke-dashoffset calc(0.45s * var(--motion)) ease-out calc(var(--step) * 0.22s * var(--motion));
+  }
+  [data-view] .workflow-pulse { transition: opacity 0.4s calc(1.4s * var(--motion)); }
+  [data-view]:not([data-in]) .wf-node { opacity: 0; transform: scale(0.2); }
+  [data-view]:not([data-in]) .wf-wire { stroke-dashoffset: 100; }
+  [data-view]:not([data-in]) .workflow-pulse { opacity: 0; }
+
+  /* Tools: keys drop onto the board in a wave */
+  [data-view]:not([data-in]) .key-drop { opacity: 0; }
+  [data-in] .key-drop { animation: key-drop calc(0.55s * var(--motion)) cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--step) * 0.022s * var(--motion)) backwards; }
+
+  /* About: one closed wallet fans open */
+  .fan { transition: translate calc(0.8s * var(--motion)) cubic-bezier(0.2, 1.1, 0.3, 1) calc(var(--step) * 0.05s * var(--motion)); }
+  [data-view]:not([data-in]) .fan { translate: 0 calc(var(--step) * -4rem); }
+
+  /* Contact: a beam of light runs the panel's edge, and the button leans toward the mouse */
+  .beam::before {
+    content: '';
+    position: absolute;
+    width: 220px;
+    aspect-ratio: 1;
+    offset-path: rect(0 auto auto 0 round 2.5rem);
+    background: linear-gradient(to left, hsl(var(--primary)), transparent);
+    animation: beam 7s linear infinite;
+  }
+  .magnet-body {
+    transform: translate(var(--mx, 0), var(--my, 0));
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+}
+.beam {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
+}
+@keyframes hero-sweep { from { background-position: 100% 0; } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18%) scale(0.92); } }
+@keyframes hero-burst { from { opacity: 0; scale: 0.1; rotate: -90deg; } }
+@keyframes key-drop { from { opacity: 0; transform: translateY(-70px) rotateX(-50deg); } }
+@keyframes beam { to { offset-distance: 100%; } }
+
+@keyframes workflow-pulse {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes float { 50% { translate: 0 -7px; } }
+@keyframes led { from { opacity: 1; } to { opacity: 0.25; } }
+@keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(58px); } }
+@keyframes floor { to { background-position: 0 80px, 0 80px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .workflow-pulse {
+    animation: none;
+    opacity: 0;
+  }
+  .tilt,
+  .bar,
+  .float,
+  .led,
+  .scan,
+  .floor {
+    animation: none;
+  }
+  .tilt,
+  .group:hover .lean {
+    transform: none;
+  }
+  .tilt,
+  .lean,
+  .wallet,
+  .deal,
+  .key,
+  .stage * {
+    transition: none !important;
   }
 }

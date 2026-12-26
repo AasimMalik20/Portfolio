@@ -1,7 +1,11 @@
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { CaseStudyStatus } from '@/components/CaseStudyStatus'
+import { InView } from '@/components/InView'
+import { Tilt } from '@/components/Tilt'
+import { WorkflowDiagram } from '@/components/WorkflowDiagram'
 import type { CaseStudy } from '@/lib/sheets'
-import { BriefcaseBusiness } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { selectCaseStudies } from '@/lib/portfolio-content'
 import { getSiteCopyValue, type SiteCopy } from '@/lib/site-copy'
 
 interface CaseStudiesSectionProps {
@@ -11,50 +15,44 @@ interface CaseStudiesSectionProps {
 }
 
 export function CaseStudiesSection({ caseStudies, copy, sectionId = 'work' }: CaseStudiesSectionProps) {
-  if (caseStudies.length === 0) return null
+  // Every card links to its own page, so a row without a slug has nowhere to go.
+  const items = selectCaseStudies(caseStudies).filter(item => item.slug.trim())
+  if (items.length === 0) return null
 
   return (
-    <section id={sectionId} className="py-16 bg-secondary scroll-mt-20">
-      <div className="container mx-auto px-4 md:px-6">
-        {getSiteCopyValue(copy, 'work_heading') && <div className="flex justify-center items-center gap-2 mb-12">
-          <BriefcaseBusiness className="h-6 w-6 text-foreground" />
-          <h2 className="text-3xl font-semibold tracking-tight">{getSiteCopyValue(copy, 'work_heading')}</h2>
-        </div>}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
-          {caseStudies.map((caseStudy, index) => {
-            const card = <Card className="h-full border border-border bg-card/80 backdrop-blur-sm shadow-sm">
-              {caseStudy.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={caseStudy.image}
-                  alt={caseStudy.title}
-                  className="w-full h-40 object-cover rounded-t-xl"
-                  loading="lazy"
-                />
-              )}
-              <CardHeader>
-                {caseStudy.client && (
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                    {caseStudy.client}
-                  </p>
-                )}
-                <CardTitle className="text-lg">{caseStudy.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {caseStudy.result && <p className="font-semibold text-foreground line-clamp-2">{caseStudy.result}</p>}
-                {caseStudy.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {caseStudy.tags.map(tag => (
-                      <Badge key={tag} variant="secondary">{tag}</Badge>
-                    ))}
+    <section id={sectionId} className="py-20">
+      <div className="shell">
+        <h2 className="section-heading">{getSiteCopyValue(copy, 'work_heading')}</h2>
+        <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          {items.map(item => (
+            <li key={item.slug}>
+              <Tilt className="h-full rounded-3xl">
+                <Link
+                  href={`/case-studies/${encodeURIComponent(item.slug)}`}
+                  className="group relative flex h-full flex-col rounded-3xl border border-border bg-card transition-colors [transform-style:preserve-3d] hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <InView className="workflow-canvas flex h-56 items-center rounded-t-3xl border-b border-border px-4 [perspective:800px] sm:h-64 sm:px-6">
+                    {item.image
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={item.image} alt="" loading="lazy" className="lean mx-auto h-4/5 rounded-xl object-cover shadow-lg" />
+                      : <WorkflowDiagram slug={item.slug} placeholder className="lean w-full" />}
+                  </InView>
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <h3 className="text-balance text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
+                    <p className="mt-2 line-clamp-2 leading-relaxed text-muted-foreground">{item.result || item.summary}</p>
+                    <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                      <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+                        {getSiteCopyValue(copy, 'view_case_study_label')}
+                        <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
+                      </span>
+                      <CaseStudyStatus status={item.status} />
+                    </div>
                   </div>
-                )}
-              </CardContent>
-            </Card>
-            return <div key={caseStudy.slug || `${caseStudy.title}-${index}`} className="h-full">{caseStudy.slug ? <a className="block h-full" href={`/case-studies/${encodeURIComponent(caseStudy.slug)}`}>{card}</a> : card}</div>
-          })}
-        </div>
+                </Link>
+              </Tilt>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

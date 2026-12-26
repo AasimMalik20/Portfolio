@@ -1,10 +1,20 @@
 import type {Metadata} from 'next';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
+import dynamic from 'next/dynamic';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider'; // Import ThemeProvider
 import { fetchAllSheetData } from '@/lib/sheets'
 import { getSiteCopyValue } from '@/lib/site-copy'
 import { resolveSiteUrl } from '@/lib/site-metadata'
+
+// Live tuning panel for the 3D effects; only exists when running `npm run dev`
+const DesignDials = process.env.NODE_ENV === 'development'
+  ? dynamic(() => import('@/components/DesignDials'))
+  : null
+
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', preload: false })
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await fetchAllSheetData()
@@ -28,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
         ...(siteUrl ? { url: siteUrl.toString() } : {}),
       },
       twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         title,
         description,
       },
@@ -43,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
@@ -53,6 +63,7 @@ export default function RootLayout({
         >
           {children}
           <Toaster />
+          {DesignDials && <DesignDials />}
         </ThemeProvider>
       </body>
     </html>

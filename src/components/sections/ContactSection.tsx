@@ -1,8 +1,8 @@
-import { Github, Linkedin, Mail, Phone } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ArrowRight, Github, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react'
+import { Magnet } from '@/components/Magnet'
 import type { ContactData, SettingsData } from '@/lib/sheets'
 import { getSiteCopyValue, type SiteCopy } from '@/lib/site-copy'
-import { isExternalLink, isValidHttpUrl } from '@/lib/portfolio-content'
+import { isValidHttpUrl } from '@/lib/portfolio-content'
 
 export function ContactSection({ contact, settings, copy, bookingUrl }: {
   contact: ContactData
@@ -14,25 +14,50 @@ export function ContactSection({ contact, settings, copy, bookingUrl }: {
   const ctaText = settings.contact_cta_text?.trim()
   const responseTime = settings.contact_response_time?.trim()
   const timezone = settings.contact_timezone?.trim()
-  const links = [
-    contact.email ? { href: `mailto:${contact.email}`, label: getSiteCopyValue(copy, 'contact_email_label'), Icon: Mail } : undefined,
-    contact.linkedin ? { href: contact.linkedin, label: getSiteCopyValue(copy, 'contact_linkedin_label'), Icon: Linkedin } : undefined,
-    contact.github ? { href: contact.github, label: getSiteCopyValue(copy, 'contact_github_label'), Icon: Github } : undefined,
-  ].filter((item): item is { href: string; label: string; Icon: typeof Mail } => Boolean(item?.label && item.href))
   const phone = contact.phone?.trim()
-  if (!heading && !(bookingUrl && ctaText) && !responseTime && !timezone && links.length === 0 && !phone) return null
+  const links = [
+    { href: contact.email && `mailto:${contact.email}`, key: 'contact_email_label', Icon: Mail },
+    { href: contact.whatsapp, key: 'contact_whatsapp_label', Icon: MessageCircle },
+    { href: contact.linkedin, key: 'contact_linkedin_label', Icon: Linkedin },
+    { href: contact.github, key: 'contact_github_label', Icon: Github },
+    { href: phone && `tel:${phone.replace(/[^\d+]/g, '')}`, key: 'contact_phone_label', Icon: Phone },
+  ].filter(link => link.href)
+  if (!heading && !(bookingUrl && ctaText) && !responseTime && !timezone && links.length === 0) return null
 
   return (
-    <section id="contact" className="py-16 bg-secondary scroll-mt-20">
-      <div className="container mx-auto px-4 md:px-6 text-center space-y-6">
-        {heading && <h2 className="text-3xl font-semibold tracking-tight">{heading}</h2>}
-        {bookingUrl && ctaText && <Button size="lg" asChild><a href={bookingUrl} target="_blank" rel="noopener noreferrer">{ctaText}</a></Button>}
-        <div className="flex flex-wrap justify-center gap-3">
-          {links.map(({ href, label, Icon }) => <Button key={href} variant="outline" size="sm" asChild><a href={href} target={isExternalLink(href) ? '_blank' : undefined} rel={isExternalLink(href) ? 'noopener noreferrer' : undefined}><Icon className="mr-2 h-4 w-4" />{label}</a></Button>)}
-          {phone && getSiteCopyValue(copy, 'contact_phone_label') && <a className="flex items-center text-xs text-muted-foreground" href={`tel:${phone.replace(/[^\d+]/g, '')}`}><Phone className="mr-1 h-3 w-3" />{getSiteCopyValue(copy, 'contact_phone_label')}</a>}
+    <section id="contact" className="py-20">
+      <div className="shell">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 pb-40 pt-16 text-center sm:px-12 sm:pb-52 sm:pt-24">
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-72 [mask-image:linear-gradient(transparent_12%,black)]">
+            <div className="floor absolute -inset-x-1/2 bottom-0 h-[40rem]" />
+          </div>
+          <div aria-hidden="true" className="hero-glow absolute inset-x-0 bottom-0 mx-auto h-72 max-w-3xl" />
+          <div aria-hidden="true" className="beam" />
+          <div className="relative">
+            {heading && <h2 className="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-6xl sm:leading-[1.05]">{heading}</h2>}
+            {bookingUrl && ctaText && (
+              <Magnet className="-mb-6 mt-2"><a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="key key-primary inline-flex items-center gap-3 !rounded-2xl px-5 py-5 text-base font-semibold [--key-depth:11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card sm:px-10 sm:text-xl">
+                {ctaText}<ArrowRight aria-hidden="true" className="size-5" />
+              </a></Magnet>
+            )}
+            {responseTime && <p className="mt-6 text-muted-foreground">{responseTime}</p>}
+            {timezone && <p className="mt-1 text-sm text-muted-foreground">{timezone}</p>}
+            <ul className="mt-10 flex flex-wrap justify-center gap-x-3 gap-y-5">
+              {links.map(({ href, key, Icon }) => (
+                <li key={key}>
+                  <a
+                    href={href}
+                    target={isValidHttpUrl(href) ? '_blank' : undefined}
+                    rel={isValidHttpUrl(href) ? 'noopener noreferrer' : undefined}
+                    className="key inline-flex items-center gap-2 px-4 py-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Icon aria-hidden="true" className="size-4" />{getSiteCopyValue(copy, key)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        {responseTime && <p className="text-sm text-muted-foreground">{responseTime}</p>}
-        {timezone && <p className="text-sm text-muted-foreground">{timezone}</p>}
       </div>
     </section>
   )

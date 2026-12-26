@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "vitest run src/components/Navbar.test.tsx",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -37,12 +38,13 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
-    "dialkit": "^2.2.0",
+    "dialkit": "^2.2.1",
+    "embla-carousel-react": "^8.6.0",
     "framer-motion": "^11.18.2",
     "google-auth-library": "^11.3.4",
     "googleapis": "^189.0.0",
     "lucide-react": "^0.475.0",
-    "motion": "^14.13.0",
+    "motion": "^14.14.0",
     "next": "^15.5.29",
     "next-themes": "^0.3.0",
     "patch-package": "^8.0.0",
@@ -52,17 +54,23 @@
     "react-hook-form": "^7.54.2",
     "recharts": "^2.15.1",
     "server-only": "^0.0.1",
+    "simple-icons": "^16.39.0",
     "styled-jsx": "^5.1.7",
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "jsdom": "^31.0.1",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
   }
 }

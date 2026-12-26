@@ -12,7 +12,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", ...fontFamily.sans], // Use Inter font
+        sans: ["var(--font-archivo)", ...fontFamily.sans],
+        mono: ["var(--font-jetbrains-mono)", ...fontFamily.mono],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -57,6 +58,7 @@ export default {
         },
       },
       borderRadius: {
+        '3xl': '0.75rem',
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'

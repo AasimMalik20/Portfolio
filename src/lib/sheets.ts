@@ -16,17 +16,17 @@ import { parseFlexDate } from './date-utils'
 import {
   filterUsableTestimonials,
   isVisible,
-  getRequiredHttpLinkIssues,
   isValidContactLink,
   parseVisibleKeyValueRows,
 } from './portfolio-content'
-import { getMissingSiteCopyKeys } from './site-copy'
+import { resolveSiteCopy } from './site-copy'
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 function splitComma(s: string | undefined): string[] {
   if (!s) return []
-  return s.split(',').map(v => v.trim()).filter(Boolean)
+  // Commas inside parentheses belong to the item
+  return s.split(/,(?![^()]*\))/).map(v => v.trim()).filter(Boolean)
 }
 
 function splitNewline(s: string | undefined): string[] {
@@ -106,6 +106,11 @@ const CaseStudyRowSchema = z.object({
   image: z.string().optional(),
   tags: z.string().optional(),
   url: z.string().optional(),
+  how_it_works: z.string().optional(),
+  challenges: z.string().optional(),
+  stack: z.string().optional(),
+  role: z.string().optional(),
+  status: z.string().optional(),
 })
 
 const StackRowSchema = z.object({
@@ -248,6 +253,11 @@ export type CaseStudy = {
   image?: string
   tags: string[]
   url?: string
+  how_it_works: string[]  // parsed from newline-separated
+  challenges: string[]    // parsed from newline-separated
+  stack: string[]
+  role?: string
+  status?: string
 }
 
 export type StackItem = {
@@ -328,7 +338,24 @@ export type Post = {
 }
 
 export type ContactData = Record<string, string>
-export type SettingsData = Record<string, string>
+export interface SettingsData {
+  [key: string]: string | undefined
+  name?: string
+  nav_slots_text?: string
+  nav_slots_cta_text?: string
+  audit_url?: string
+  intro_url?: string
+  hero_cta_primary_text?: string
+  hero_cta_primary_url?: string
+  hero_cta_secondary_text?: string
+  hero_cta_secondary_url?: string
+  hero_intro_text?: string
+  hero_badge_text?: string
+  hero_orbit_logos?: string
+  availability_status?: string
+  nav_cta_text?: string
+  nav_theme_toggle_label?: string
+}
 export type SiteCopyData = Record<string, string>
 
 export type HeroStats = {
@@ -477,6 +504,11 @@ function parseCaseStudies(rows: Record<string, string>[]): CaseStudy[] {
       image: d.image || undefined,
       tags: splitComma(d.tags),
       url: d.url || undefined,
+      how_it_works: splitNewline(d.how_it_works),
+      challenges: splitNewline(d.challenges),
+      stack: splitComma(d.stack),
+      role: d.role || undefined,
+      status: d.status?.trim() || undefined,
     })
   }
   return result.sort((a, b) => a.order - b.order)
@@ -801,12 +833,6 @@ async function _fetchAllSheetData(): Promise<AllSheetData> {
       .map(row => ({ order: Number(row.order) || 0, value: row.value.trim(), label: row.label.trim(), source_url: row.source_url?.trim() || undefined }))
       .sort((a, b) => a.order - b.order)
     const contact = parseVisibleKeyValueRows(parseRange(getRange('Contact')))
-    for (const { key, issue } of getRequiredHttpLinkIssues(
-      contact,
-      ['booking_url'],
-    )) {
-      console.warn(`[sheets] ${issue === 'missing' ? 'Missing' : 'Invalid'} required Contact link: ${key}`)
-    }
     for (const key of [
       'email',
       'phone',
@@ -830,11 +856,14 @@ async function _fetchAllSheetData(): Promise<AllSheetData> {
       }
     }
     const settings = parseKeyValue(parseRange(getRange('Settings')))
-    const siteCopy = parseVisibleKeyValueRows(parseRange(getRange('SiteCopy')))
-    const missingCopyKeys = getMissingSiteCopyKeys(siteCopy)
-    if (missingCopyKeys.length > 0) {
-      console.warn('[sheets] Missing required SiteCopy keys:', missingCopyKeys.join(', '))
-    }
+    const siteCopy = resolveSiteCopy(
+      {
+        site_title: settings.seo_title,
+        site_description: settings.seo_description,
+        work_heading: settings.work_heading,
+      },
+      parseVisibleKeyValueRows(parseRange(getRange('SiteCopy'))),
+    )
     const stats = computeHeroStats(projects, experience, certifications, settings)
 
     return {
@@ -867,6 +896,6 @@ async function _fetchAllSheetData(): Promise<AllSheetData> {
  */
 export const fetchAllSheetData = unstable_cache(
   _fetchAllSheetData,
-  ['sheet-data'],
+  ['sheet-data-v2'], // bump when the returned shape changes
   { revalidate: 300, tags: ['sheet-data'] },
 )

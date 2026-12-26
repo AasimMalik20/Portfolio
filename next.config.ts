@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  // 3,400 icon modules: load at runtime instead of compiling them
+  serverExternalPackages: ['simple-icons'],
   images: {
     remotePatterns: [
       {

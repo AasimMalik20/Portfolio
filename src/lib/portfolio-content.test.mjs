@@ -168,11 +168,14 @@ test('parseVisibleKeyValueRows omits and logs visible rows with missing values',
   assert.doesNotMatch(warnings[0], /TRUE/)
 })
 
-test('missing SiteCopy keys are reported without replacement text', async () => {
+test('Sheet copy overrides defaults and blank values never do', async () => {
   const siteCopy = await import('./site-copy.ts')
   assert.equal(siteCopy.getSiteCopyValue({ hero_title: 'Sheet title' }, 'hero_title'), 'Sheet title')
   assert.equal(siteCopy.getSiteCopyValue({ hero_title: 'Sheet title' }, 'missing_key'), undefined)
-  assert.equal(siteCopy.getMissingSiteCopyKeys({ hero_title: 'Sheet title' }).length > 0, true)
+  const copy = siteCopy.resolveSiteCopy({ work_heading: 'From Settings', nav_work: undefined }, { work_heading: 'From SiteCopy', nav_about: ' ' })
+  assert.equal(copy.work_heading, 'From SiteCopy')
+  assert.equal(copy.nav_work, 'Work')
+  assert.equal(copy.nav_about, 'About')
 })
 
 test('in-page and relative URLs are not classified as external', () => {
@@ -196,6 +199,45 @@ test('contact link validation distinguishes valid and invalid destinations', () 
   assert.equal(portfolioContent.isValidContactLink?.('phone', '+1 (555) 123-4567'), true)
   assert.equal(portfolioContent.isValidContactLink?.('linkedin', 'linkedin.com/in/example'), true)
   assert.equal(portfolioContent.isValidContactLink?.('github', 'javascript:alert(1)'), false)
+})
+
+test('uses neutral availability copy when project capacity is not configured', () => {
+  assert.deepEqual(
+    portfolioContent.getProjectCapacityStatus?.('', ''),
+    { text: 'Now booking workflow audits', acceptingProjects: true },
+  )
+})
+
+test('formats project slots booked while capacity remains', () => {
+  assert.deepEqual(
+    portfolioContent.getProjectCapacityStatus?.('2', '5'),
+    { text: '2/5 project spots booked', acceptingProjects: true },
+  )
+})
+
+test('reports full capacity without claiming spots are open', () => {
+  assert.deepEqual(
+    portfolioContent.getProjectCapacityStatus?.('5', '5'),
+    { text: 'At capacity (5/5 spots booked)', acceptingProjects: false },
+  )
+})
+
+test('rejects incomplete or invalid project capacity settings', () => {
+  for (const [currentProjects, maxProjectCapacity] of [
+    ['2', ''],
+    ['', '5'],
+    ['two', '5'],
+    ['-1', '5'],
+    ['1.5', '5'],
+    ['6', '5'],
+    ['0', '0'],
+  ]) {
+    assert.equal(
+      portfolioContent.getProjectCapacityStatus?.(currentProjects, maxProjectCapacity),
+      null,
+      `${currentProjects}/${maxProjectCapacity} should be rejected`,
+    )
+  }
 })
 
 test('process rows preserve Sheet order even when step values disagree', () => {
@@ -222,4 +264,13 @@ test('required call link issues identify missing and invalid URLs', () => {
       { key: 'intro_call_url', issue: 'missing' },
     ],
   )
+})
+
+test('mergeTools keeps every skill and adds only stack tools that skills do not name', () => {
+  const tool = (name, category = 'Any') => ({ name, category })
+  const merged = portfolioContent.mergeTools(
+    [tool('Claude'), tool('Vapi Voice Agents'), tool('Model Context Protocol (MCP)'), tool('Make'), tool('No category', '')],
+    [tool('claude'), tool('Vapi'), tool('Model Context Protocol'), tool('Hetzner')],
+  )
+  assert.deepEqual(merged.map(item => item.name), ['Claude', 'Vapi Voice Agents', 'Model Context Protocol (MCP)', 'Make', 'Hetzner'])
 })

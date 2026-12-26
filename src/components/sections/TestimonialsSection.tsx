@@ -12,8 +12,8 @@ export function TestimonialsSection({ testimonials, copy }: TestimonialsSectionP
   if (testimonials.length === 0) return null
 
   return (
-    <section id="testimonials" className="py-16 bg-background scroll-mt-20">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="testimonials" className="py-20">
+      <div className="shell">
         <div className="flex justify-center items-center gap-2 mb-12">
           <Quote className="h-6 w-6 text-foreground" />
           {getSiteCopyValue(copy, 'testimonials_heading') && (
