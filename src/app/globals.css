@@ -99,6 +99,9 @@
   body {
     @apply bg-background text-foreground;
   }
+  main {
+    overflow-x: clip; /* tilted 3D pieces reach past the edge on small laptops */
+  }
   h1, h2 {
     font-stretch: 115%;
   }
