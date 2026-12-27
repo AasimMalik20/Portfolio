@@ -63,6 +63,38 @@ export const flows: Record<string, Flow> = {
     nodes: [[0, 1, Users, 'Team'], [1.33, 1, Network, 'Gateway'], [2.67, 0.4, KeyRound, 'Vault + 2FA'], [2.67, 1.6, Bot, 'Agent app'], [4, 0.4, Archive, 'Backups']],
     edges: [[0, 1], [1, 2], [1, 3], [2, 4]],
   },
+  'gohighlevel-crm-automation': {
+    nodes: [[0, 0, FileText, 'Forms'], [0, 1, PhoneCall, 'Calls'], [0, 2, Globe, 'Ads'], [1.5, 1, Database, 'CRM'], [2.75, 1, MessageCircle, 'Follow-up'], [4, 1, CalendarCheck, 'Booked']],
+    edges: [[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]],
+  },
+  'ai-agent-business-operations': {
+    nodes: [[0, 1, Inbox, 'Request'], [1.33, 1, Bot, 'AI agent'], [2.67, 0, Database, 'CRM'], [2.67, 1, Mail, 'Email'], [2.67, 2, Table, 'Sheets'], [4, 1, UserCheck, 'Approval']],
+    edges: [[0, 1], [1, 2], [1, 3], [1, 4], [2, 5], [3, 5], [4, 5]],
+  },
+  'ai-customer-support-chatbot': {
+    nodes: [[0, 0.4, Globe, 'Website'], [0, 1.6, MessageCircle, 'WhatsApp'], [1.5, 1, Bot, 'Chatbot'], [2.75, 1, BookOpen, 'Your info'], [4, 0.4, Reply, 'Answer'], [4, 1.6, Users, 'Your team']],
+    edges: [[0, 2], [1, 2], [2, 3], [3, 4], [3, 5]],
+  },
+  'rag-chatbot-company-documents': {
+    nodes: [[0, 1, FileText, 'Documents'], [1.33, 1, Database, 'Index'], [2.67, 1, Sparkles, 'AI answer'], [4, 1, BookOpen, 'Source']],
+    edges: [[0, 1], [1, 2], [2, 3]],
+  },
+  'invoice-processing-automation': {
+    nodes: [[0, 1, Mail, 'Invoice'], [1.33, 1, Sparkles, 'AI reads'], [2.67, 1, ListChecks, 'Checks'], [4, 0.4, Table, 'Accounts'], [4, 1.6, UserCheck, 'Review']],
+    edges: [[0, 1], [1, 2], [2, 3], [2, 4]],
+  },
+  'client-onboarding-automation': {
+    nodes: [[0, 1, PenLine, 'Signed'], [1.5, 1, Workflow, 'Make'], [3, 0, Archive, 'Folder'], [3, 1, ListChecks, 'Tasks'], [3, 2, FileText, 'Invoice'], [4, 1, Mail, 'Welcome']],
+    edges: [[0, 1], [1, 2], [1, 3], [1, 4], [3, 5]],
+  },
+  'social-media-content-automation': {
+    nodes: [[0, 1, NotebookText, 'Idea'], [1.33, 1, Sparkles, 'AI posts'], [2.67, 1, UserCheck, 'You approve'], [4, 1, Send, 'Scheduled']],
+    edges: [[0, 1], [1, 2], [2, 3], [2, 1, 'Edit']],
+  },
+  'web-scraping-data-automation': {
+    nodes: [[0, 1, Globe, 'Websites'], [1.33, 1, Braces, 'Scraper'], [2.67, 1, Sparkles, 'AI cleanup'], [4, 0.4, Table, 'Sheet'], [4, 1.6, Database, 'CRM']],
+    edges: [[0, 1], [1, 2], [2, 3], [2, 4]],
+  },
 }
 
 const fallback: Flow = { nodes: [[0.5, 1, Inbox, 'in'], [2, 1, Workflow, 'work'], [3.5, 1, Database, 'out']], edges: [[0, 1], [1, 2]] }

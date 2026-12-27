@@ -803,13 +803,15 @@ async function _fetchAllSheetData(): Promise<AllSheetData> {
         console.warn(`[sheets] Tab not found, skipped: ${tab}`)
       }
     }
-    if (ranges.length === 0) return EMPTY_DATA
+    if (ranges.length === 0) throw new Error('Google returned no tabs')
 
     const response = await sheets.spreadsheets.values.batchGet({
       spreadsheetId: sheetId,
       ranges,
     })
     const valueRanges = response.data.valueRanges ?? []
+    // Google can answer 200 with nothing in it; treat that as a failure, not as an empty site
+    if (!valueRanges[rangeIndex.Settings]?.values?.length) throw new Error('Google returned an empty Settings tab')
 
     const getRange = (tabName: string): string[][] => {
       const idx = rangeIndex[tabName]
