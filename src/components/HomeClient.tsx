@@ -21,8 +21,6 @@ interface HomeClientProps {
   navSlotsCtaText: string | undefined
   navCtaText: string | undefined
   themeToggleLabel: string | undefined
-  cvUrl?: string
-  cvLabel?: string
 }
 
 export function HomeClient({
@@ -36,8 +34,6 @@ export function HomeClient({
   navSlotsCtaText,
   navCtaText,
   themeToggleLabel,
-  cvUrl,
-  cvLabel,
 }: HomeClientProps) {
   const displayName = name?.trim()
   const navSections = sections.filter(({ id, label }) =>
@@ -77,7 +73,6 @@ export function HomeClient({
                 {email.trim()}
               </a>
             )}
-            {cvUrl && cvLabel && <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">{cvLabel}</a>}
           </div>
           {getSiteCopyValue(copy, 'footer_copyright') && displayName
             ? <span>{`${getSiteCopyValue(copy, 'footer_copyright')} ${new Date().getFullYear()} ${displayName}`}</span>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, Download } from 'lucide-react'
+import { ArrowUpRight, BadgeCheck } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { InView } from '@/components/InView'
 import type { Certification, SettingsData } from '@/lib/sheets'
@@ -6,10 +6,9 @@ import { getSiteCopyValue, type SiteCopy } from '@/lib/site-copy'
 import { isValidHttpUrl } from '@/lib/portfolio-content'
 import { getIconPath } from '@/lib/tool-icons'
 
-export function AboutSection({ settings, certifications, copy, cvUrl }: { settings: SettingsData; certifications: Certification[]; copy: SiteCopy; cvUrl?: string }) {
+export function AboutSection({ settings, certifications, copy }: { settings: SettingsData; certifications: Certification[]; copy: SiteCopy }) {
   const heading = settings.about_heading?.trim()
   const text = settings.about_text?.trim()
-  const cvLabel = getSiteCopyValue(copy, 'hero_download_cv')
   if (!heading && !text && certifications.length === 0) return null
 
   return (
@@ -18,11 +17,6 @@ export function AboutSection({ settings, certifications, copy, cvUrl }: { settin
         <div className="lg:sticky lg:top-28 lg:self-start">
           {heading && <h2 className="section-heading text-balance">{heading}</h2>}
           {text && <p className="mt-6 max-w-[60ch] whitespace-pre-line text-lg leading-relaxed text-muted-foreground">{text}</p>}
-          {cvUrl && cvLabel && (
-            <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="key mt-8 inline-flex items-center gap-2 px-5 py-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <Download aria-hidden="true" className="size-4" />{cvLabel}
-            </a>
-          )}
         </div>
         {certifications.length > 0 && (
           <InView>

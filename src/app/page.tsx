@@ -20,7 +20,6 @@ export default async function Home() {
   const auditUrl = data.settings.audit_url?.trim()
   const introUrl = data.settings.intro_url?.trim()
   const bookingUrl = auditUrl || introUrl
-  const cvUrl = data.contact.cv_url || data.contact.resume_url
   const sections: HomeSection[] = []
   const jsonLd = buildJsonLd({
     name: data.settings.name,
@@ -41,7 +40,7 @@ export default async function Home() {
   if (data.proof.length > 0) sections.push({ id: 'proof', label: '', content: <ProofSection items={data.proof} /> })
   if (data.process.length > 0) sections.push({ id: 'process', label: getSiteCopyValue(copy, 'nav_process') ?? '', content: <ProcessSection process={data.process} copy={copy} /> })
   if (data.stack.length > 0 || data.skills.length > 0) sections.push({ id: 'stack', label: '', content: <StackSection stack={data.stack} skills={data.skills} settings={data.settings} /> })
-  if (data.settings.about_heading?.trim() || data.settings.about_text?.trim() || data.certifications.length > 0) sections.push({ id: 'about', label: getSiteCopyValue(copy, 'nav_about') ?? '', content: <AboutSection settings={data.settings} certifications={data.certifications} copy={copy} cvUrl={cvUrl} /> })
+  if (data.settings.about_heading?.trim() || data.settings.about_text?.trim() || data.certifications.length > 0) sections.push({ id: 'about', label: getSiteCopyValue(copy, 'nav_about') ?? '', content: <AboutSection settings={data.settings} certifications={data.certifications} copy={copy} /> })
   if (bookingUrl || data.contact.email || data.contact.linkedin || data.contact.github || data.contact.phone || data.settings.contact_heading || data.settings.contact_response_time || data.settings.contact_timezone) sections.push({ id: 'contact', label: '', content: <ContactSection contact={data.contact} settings={data.settings} copy={copy} bookingUrl={bookingUrl} /> })
 
   return <>
@@ -58,8 +57,6 @@ export default async function Home() {
     navSlotsCtaText={data.settings.nav_slots_cta_text}
     navCtaText={data.settings.nav_cta_text}
     themeToggleLabel={data.settings.nav_theme_toggle_label}
-    cvUrl={cvUrl}
-    cvLabel={getSiteCopyValue(copy, 'hero_download_cv')}
   />
   </>
 }

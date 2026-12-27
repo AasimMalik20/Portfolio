@@ -9,7 +9,6 @@ export const DEFAULT_SITE_COPY: SiteCopy = {
   nav_work: 'Work',
   nav_process: 'Process',
   nav_about: 'About',
-  hero_download_cv: 'Download CV',
   work_heading: 'Selected work',
   process_heading: 'How I work',
   testimonials_heading: 'What clients say',
