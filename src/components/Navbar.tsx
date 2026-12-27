@@ -49,12 +49,6 @@ export default function Navbar({
   const mobileCtaText = navCtaText?.trim()
   const externalIntroUrl = introUrl?.trim()
   const toggleLabel = themeToggleLabel?.trim()
-  const initials = displayName
-    ?.split(/\s+/)
-    .slice(0, 2)
-    .map(part => part[0])
-    .join('')
-    .toUpperCase()
   const surfaceClasses = `border border-[var(--nav-border)] text-[var(--nav-text)] backdrop-blur transition-[background-color,box-shadow] duration-200 ${
     scrolled
       ? 'bg-[var(--nav-surface-scrolled)] shadow-lg'
@@ -120,14 +114,12 @@ export default function Navbar({
     }
   }, [menuOpen])
 
-  const logo = displayName && initials ? (
+  const logo = displayName ? (
     <a
       href="#top"
       aria-label={`Go to ${displayName} home`}
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--nav-dark)] text-sm font-bold text-[var(--nav-dark-text)] ${focusClasses}`}
-    >
-      {initials}
-    </a>
+      className={`block h-10 w-10 shrink-0 rounded-full bg-white bg-[url(/logo-am.png)] bg-[length:64px] bg-center bg-no-repeat ${focusClasses}`}
+    />
   ) : null
 
   const themeToggle = toggleLabel ? (

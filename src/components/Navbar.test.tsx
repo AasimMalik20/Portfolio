@@ -118,10 +118,10 @@ describe('Navbar', () => {
     expect(container.querySelector('nav > a[href="https://example.com/audit"]')).toBeNull()
   })
 
-  it('uses initials from the configured name and omits empty configured controls', () => {
+  it('shows the logo, linked home, and omits empty configured controls', () => {
     const { container, rerender } = renderNavbar()
     const logo = container.querySelector('a[href="#top"]')
-    expect(logo?.textContent).toBe('AM')
+    expect(logo?.className).toContain('/logo-am.png')
     expect(logo?.getAttribute('aria-label')).toBe('Go to Aasim Malik home')
 
     rerender(
