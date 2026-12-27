@@ -31,16 +31,16 @@ export function CaseStudiesSection({ caseStudies, copy, sectionId = 'work' }: Ca
                   href={`/case-studies/${encodeURIComponent(item.slug)}`}
                   className="group relative flex h-full flex-col rounded-3xl border border-border bg-card transition-colors [transform-style:preserve-3d] hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  <InView className="workflow-canvas flex h-56 items-center rounded-t-3xl border-b border-border px-4 [perspective:800px] sm:h-64 sm:px-6">
+                  <InView className="workflow-canvas flex h-40 items-center rounded-t-3xl border-b border-border px-4 [perspective:800px] sm:h-64 sm:px-6">
                     {item.image
                       // eslint-disable-next-line @next/next/no-img-element
                       ? <img src={item.image} alt="" loading="lazy" className="lean mx-auto h-4/5 rounded-xl object-cover shadow-lg" />
                       : <WorkflowDiagram slug={item.slug} placeholder className="lean w-full" />}
                   </InView>
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="flex flex-1 flex-col p-5 sm:p-7">
                     <h3 className="text-balance text-xl font-semibold leading-snug tracking-tight">{item.title}</h3>
                     <p className="mt-2 line-clamp-2 leading-relaxed text-muted-foreground">{item.result || item.summary}</p>
-                    <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                    <div className="mt-auto flex items-center justify-between gap-4 pt-4 sm:pt-6">
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
                         {getSiteCopyValue(copy, 'view_case_study_label')}
                         <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />

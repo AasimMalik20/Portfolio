@@ -127,7 +127,7 @@ export function ServicesClient({ services, title, subtitle }: ServicesClientProp
                       // Cards stand up like a pop-up book
                       transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 70, damping: 13, delay: (index % 3) * 0.14 }}
                       style={{ transformPerspective: 1400, transformOrigin: 'bottom' }}
-                      className="group basis-full shrink-0 grow-0 select-none pl-4 md:basis-1/2 lg:basis-1/3"
+                      className="pop-up group basis-full shrink-0 grow-0 select-none pl-4 md:basis-1/2 lg:basis-1/3"
                     >
                       <Tilt className={`relative flex h-full flex-col rounded-3xl border bg-card text-card-foreground ${featured ? 'border-primary/60' : 'border-border hover:border-primary/40'}`}>
                         <ServiceScene slug={service.icon_slug} />

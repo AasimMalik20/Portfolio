@@ -34,26 +34,25 @@ export function HeroSection({ settings }: HeroSectionProps) {
   const orbitLogos = settings.hero_orbit_logos?.trim()
   const stats = [
     { label: 'Shipped', value: getStatValue(settings.stats_shipped) },
-    { label: 'Live', value: getStatValue(settings.stats_live) },
     { label: 'Years', value: getStatValue(settings.stats_years) },
     { label: 'Certifications', value: getStatValue(settings.stats_certs) },
   ].filter((stat): stat is { label: string; value: string } => Boolean(stat.value))
 
   return (
-    <section id="home" className="pb-16 pt-4 lg:py-16">
+    <section id="home" className="pb-8 pt-0 md:py-12 xl:py-16">
       <div className="shell">
-        <div className="grid items-center gap-6 lg:grid-cols-[3fr_2fr] lg:gap-10">
-          <div className="order-2 space-y-6 text-center lg:order-1 lg:text-left">
+        <div className="grid items-center gap-4 md:grid-cols-[3fr_2fr] md:gap-8 lg:gap-10">
+          <div className="order-2 space-y-4 text-center md:order-1 md:space-y-6 md:text-left">
             {badgeText && (
-              <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground lg:mx-0">
+              <div className="mx-auto hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground md:mx-0 md:inline-flex">
                 <span>{badgeText}</span>
               </div>
             )}
-            {eyebrow && <p className="text-balance font-medium text-primary">{eyebrow}</p>}
-            {headline && <h1 className="hero-sweep text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl md:leading-[1.05]">{headline}</h1>}
-            {subline && <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:mx-0">{subline}</p>}
+            {eyebrow && <p className="text-balance text-sm font-medium text-primary sm:text-base">{eyebrow}</p>}
+            {headline && <h1 className="hero-sweep text-balance text-3xl font-bold tracking-tight sm:text-5xl xl:text-6xl xl:leading-[1.05]">{headline}</h1>}
+            {subline && <p className="mx-auto max-w-[600px] text-muted-foreground md:mx-0 lg:text-lg/relaxed xl:text-xl/relaxed">{subline}</p>}
             {(primaryText && primaryUrl) || (secondaryText && secondaryUrl) ? (
-              <div className="flex flex-col justify-center gap-4 pt-4 min-[400px]:flex-row lg:justify-start">
+              <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row md:justify-start md:pt-4">
                 {primaryText && primaryUrl && (
                   <Button size="lg" asChild>
                     <a
@@ -91,9 +90,9 @@ export function HeroSection({ settings }: HeroSectionProps) {
               </a>
             )}
             {stats.length > 0 && (
-              <dl className="flex flex-wrap justify-center gap-x-8 gap-y-4 pt-4 lg:justify-start">
+              <dl className="flex flex-wrap justify-center gap-x-8 gap-y-4 pt-4 md:justify-start">
                 {stats.map(({ label: statLabel, value }) => (
-                  <div className="text-center lg:text-left" key={statLabel}>
+                  <div className="text-center md:text-left" key={statLabel}>
                     <dt className="text-sm text-muted-foreground">{statLabel}</dt>
                     <dd className="text-2xl font-semibold">{value}</dd>
                   </div>
@@ -101,8 +100,8 @@ export function HeroSection({ settings }: HeroSectionProps) {
               </dl>
             )}
           </div>
-          <div className="order-1 flex items-center justify-center lg:order-2">
-            <div className="relative -mt-10 aspect-square w-full max-w-[19rem] [perspective:1000px] [transform-style:preserve-3d] sm:max-w-[24rem] lg:mt-0 lg:max-w-[34rem]">
+          <div className="order-1 flex items-center justify-center md:order-2">
+            <div className="relative aspect-square w-full max-w-[11rem] [perspective:1000px] [transform-style:preserve-3d] md:max-w-[34rem]">
               <div aria-hidden="true" className="hero-glow absolute inset-x-0 bottom-0 top-1/4" />
               <div className="hero-rise absolute inset-0 z-[1] overflow-hidden [mask-image:linear-gradient(to_top,transparent,black_14%)]">
                 {/* Center the cutout within its 16:9 transparent canvas without cropping it. */}
@@ -112,7 +111,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                     className="object-contain object-bottom"
                     fill
                     priority
-                    sizes="(min-width: 1024px) 40vw, 80vw"
+                    sizes="(min-width: 768px) 72vw, 80vw"
                     src="/hero/aasim.webp"
                   />
                 </div>

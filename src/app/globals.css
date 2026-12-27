@@ -232,6 +232,8 @@
 /* ── Entrances: one idea per section. Skipped without JavaScript or with reduced motion. ── */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /* Hero: light sweeps the headline, the portrait rises, the logos burst out from behind it */
+  /* Tablet and up: on phones the headline and portrait must be visible from the first frame */
+  @media (min-width: 768px) {
   .hero-sweep {
     padding-bottom: 0.12em;
     color: transparent;
@@ -241,6 +243,7 @@
     animation: hero-sweep calc(1.5s * var(--motion)) cubic-bezier(0.3, 0, 0.2, 1) backwards;
   }
   .hero-rise { animation: hero-rise calc(1s * var(--motion)) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  }
   .hero-burst { animation: hero-burst calc(1.3s * var(--motion)) cubic-bezier(0.2, 1.2, 0.3, 1) calc(0.45s * var(--motion)) backwards; }
 
   /* Work: wires draw, nodes pop in along the flow, then data starts moving */
@@ -260,12 +263,16 @@
   [data-view]:not([data-in]) .workflow-pulse { opacity: 0; }
 
   /* Tools: keys drop onto the board in a wave */
+  @media (min-width: 768px) {
   [data-view]:not([data-in]) .key-drop { opacity: 0; }
   [data-in] .key-drop { animation: key-drop calc(0.55s * var(--motion)) cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--step) * 0.022s * var(--motion)) backwards; }
+  }
 
   /* About: one closed wallet fans open */
+  @media (min-width: 768px) {
   .fan { transition: translate calc(0.8s * var(--motion)) cubic-bezier(0.2, 1.1, 0.3, 1) calc(var(--step) * 0.05s * var(--motion)); }
   [data-view]:not([data-in]) .fan { translate: 0 calc(var(--step) * -4rem); }
+  }
 
   /* Contact: a beam of light runs the panel's edge, and the button leans toward the mouse */
   .beam::before {
@@ -290,6 +297,14 @@
   pointer-events: none;
   mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
 }
+/* Phones: service cards are there from the start (overrides the inline entrance styles) */
+@media (max-width: 767px) {
+  .pop-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @keyframes hero-sweep { from { background-position: 100% 0; } }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(18%) scale(0.92); } }
 @keyframes hero-burst { from { opacity: 0; scale: 0.1; rotate: -90deg; } }

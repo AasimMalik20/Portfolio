@@ -80,9 +80,9 @@ export function ToolKeyboard({ heading, tools }: { heading: string; tools: Tool[
               style={{ '--step': index } as CSSProperties}
               onFocus={() => setActive(tool)}
               onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(tool) }}
-              className={`key key-drop flex h-[4.75rem] grow flex-col items-center justify-center gap-2 px-3 text-xs font-medium ${tool.icon ? 'min-w-[5.25rem]' : 'min-w-[7rem] sm:text-sm'} ${category && category !== tool.category ? 'opacity-35' : ''} ${focus}`}
+              className={`key key-drop flex h-11 grow items-center justify-center gap-2 px-3 text-xs sm:h-[4.75rem] sm:flex-col font-medium ${tool.icon ? 'sm:min-w-[5.25rem]' : 'sm:min-w-[7rem] sm:text-sm'} ${category && category !== tool.category ? 'opacity-35' : ''} ${focus}`}
             >
-              {tool.icon && <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-current"><path d={tool.icon} /></svg>}
+              {tool.icon && <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 fill-current sm:size-6"><path d={tool.icon} /></svg>}
               <span className="max-w-36 text-balance leading-tight">{tool.name}</span>
             </button>
           ))}

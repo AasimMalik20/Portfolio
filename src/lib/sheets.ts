@@ -4,7 +4,7 @@
  * - Zod validation per row; invalid rows are skipped
  * - visible=FALSE rows filtered out before returning
  * - ISR-cached via unstable_cache with tag 'sheet-data'
- * - Returns empty AllSheetData on any fetch error
+ * - Throws on a fetch error, so Next.js keeps serving the last good page
  */
 
 import 'server-only'
@@ -886,7 +886,8 @@ async function _fetchAllSheetData(): Promise<AllSheetData> {
     }
   } catch (err) {
     console.error('[sheets] Failed to fetch sheet data:', err)
-    return EMPTY_DATA
+    // Throwing keeps the last good page online; returning empty data would publish a blank site
+    throw err
   }
 }
 

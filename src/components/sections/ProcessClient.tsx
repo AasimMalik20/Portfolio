@@ -67,7 +67,7 @@ export function ProcessClient({ steps, deliverableLabel }: { steps: ProcessStep[
 
   return (
     <div className="mt-6 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-16">
-      <div className="sticky top-20 z-10 h-72 overflow-hidden bg-background lg:order-2 lg:top-24 lg:h-[calc(100vh-8rem)] lg:max-h-[40rem] lg:overflow-visible">
+      <div className="sticky top-20 z-10 h-56 overflow-hidden sm:h-72 bg-background lg:order-2 lg:top-24 lg:h-[calc(100vh-8rem)] lg:max-h-[40rem] lg:overflow-visible">
         <Stage phase={phase} />
       </div>
       <ol ref={listRef} className="relative">

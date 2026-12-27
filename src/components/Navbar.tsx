@@ -145,7 +145,7 @@ export default function Navbar({
             href={desktopAuditUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden h-12 shrink-0 items-center gap-2 rounded-full px-4 text-sm transition hover:-translate-y-0.5 hover:border-[var(--nav-accent)] lg:flex ${surfaceClasses} ${focusClasses}`}
+            className={`hidden h-12 shrink-0 items-center gap-2 rounded-full px-4 text-sm transition hover:-translate-y-0.5 hover:border-[var(--nav-accent)] md:flex ${surfaceClasses} ${focusClasses}`}
           >
             <span
               aria-hidden="true"
@@ -153,7 +153,7 @@ export default function Navbar({
                 reducedMotion ? '' : 'animate-pulse'
               }`}
             />
-            <span>{slotText}</span>
+            <span className="hidden lg:inline">{slotText}</span>
             <span className="font-bold">{slotCtaText}</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </a>
