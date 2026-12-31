@@ -22,6 +22,7 @@ export const DEFAULT_SITE_COPY: SiteCopy = {
   case_stack_label: 'Built with',
   case_role_label: 'My role',
   view_case_study_label: 'Read the case study',
+  work_more_label: 'See more projects',
   case_back_label: 'All work',
   case_next_label: 'Next case study',
   process_deliverable_label: 'You get:',

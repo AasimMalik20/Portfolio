@@ -21,6 +21,15 @@ it('links each case study to its page and skips rows without a slug', () => {
   expect(markup).not.toContain('No page')
 })
 
+it('hides projects past the fourth behind a button but keeps their links in the page', () => {
+  const caseStudies = Array.from({ length: 6 }, (_, i) => ({ ...study, order: i + 1, slug: `project-${i + 1}`, title: `Project ${i + 1}` }))
+  const render = (items: typeof caseStudies) => renderToStaticMarkup(<CaseStudiesSection copy={{ work_more_label: 'See more projects' }} caseStudies={items} />)
+  expect(render(caseStudies)).toContain('href="/case-studies/project-6"')
+  expect(render(caseStudies).match(/<li class="[^"]*hidden"/g)).toHaveLength(2)
+  expect(render(caseStudies)).toContain('See more projects (2)')
+  expect(render(caseStudies.slice(0, 4))).not.toContain('<button')
+})
+
 it('never shows a made-up labelled diagram for an unknown case study', () => {
   expect(renderToStaticMarkup(<WorkflowDiagram slug="unknown" />)).toBe('')
   expect(renderToStaticMarkup(<WorkflowDiagram slug="ai-booking-system" />)).toContain('AI agents')

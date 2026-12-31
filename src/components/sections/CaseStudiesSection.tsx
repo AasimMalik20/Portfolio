@@ -2,11 +2,14 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CaseStudyStatus } from '@/components/CaseStudyStatus'
 import { InView } from '@/components/InView'
+import { ShowMore } from '@/components/ShowMore'
 import { Tilt } from '@/components/Tilt'
 import { WorkflowDiagram } from '@/components/WorkflowDiagram'
 import type { CaseStudy } from '@/lib/sheets'
 import { selectCaseStudies } from '@/lib/portfolio-content'
 import { getSiteCopyValue, type SiteCopy } from '@/lib/site-copy'
+
+const VISIBLE = 4
 
 interface CaseStudiesSectionProps {
   caseStudies: CaseStudy[]
@@ -23,9 +26,9 @@ export function CaseStudiesSection({ caseStudies, copy, sectionId = 'work' }: Ca
     <section id={sectionId} className="py-20">
       <div className="shell">
         <h2 className="section-heading">{getSiteCopyValue(copy, 'work_heading')}</h2>
-        <ul className="mt-10 grid gap-6 md:grid-cols-2">
-          {items.map(item => (
-            <li key={item.slug}>
+        <ShowMore limit={VISIBLE} total={items.length} label={getSiteCopyValue(copy, 'work_more_label')} className="mt-10 grid gap-6 md:grid-cols-2">
+          {items.map((item, index) => (
+            <li key={item.slug} className={index >= VISIBLE ? 'group-data-[open=false]/more:hidden' : undefined}>
               <Tilt className="h-full rounded-3xl">
                 <Link
                   href={`/case-studies/${encodeURIComponent(item.slug)}`}
@@ -52,7 +55,7 @@ export function CaseStudiesSection({ caseStudies, copy, sectionId = 'work' }: Ca
               </Tilt>
             </li>
           ))}
-        </ul>
+        </ShowMore>
       </div>
     </section>
   )
